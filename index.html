@@ -210,11 +210,13 @@
   .dropdown-menu a:hover { background: var(--off-white); color: var(--green); }
 
   /* ─── PAGES ─── */
-  html, body { height: 100%; overflow: hidden; }
+  html { height: 100%; }
+  body { height: 100%; overflow: hidden; }
   #main-content {
-    height: calc(100vh - 0px);
+    height: 100vh;
     overflow-y: auto;
     scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
   }
   .page { display: none; padding-top: 64px; min-height: 100vh; }
   .page.active { display: block; }
@@ -1020,7 +1022,7 @@
     background: var(--green-muted); border: 1px solid var(--green);
     color: var(--green-dark); border-radius: 8px;
     padding: 0.8rem 1rem; font-size: 0.88rem; font-weight: 500;
-    animation: toast-in 0.3s ease;
+    animation: toast-in 0.3s ease; transition: all 0.2s;
   }
   .cf-toast.show { display: block; }
   @keyframes toast-in {
@@ -1050,33 +1052,262 @@
   .cs-map-label { font-weight: 700; font-size: 0.9rem; color: white; margin-bottom: 0.3rem; }
   .cs-map-sub { font-size: 0.78rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
 
-  @media (max-width: 768px) {
-    .contact-hero { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
-    .contact-info-cards { grid-template-columns: 1fr; }
-    .contact-form-wrap { grid-template-columns: 1fr; padding: 1.5rem; }
-    .cf-grid { grid-template-columns: 1fr; }
-    .contact-title { font-size: 1.8rem; }
+  /* ══════════════════════════════════════
+     HAMBURGER & MOBILE NAV
+  ══════════════════════════════════════ */
+  .hamburger {
+    display: none;
+    flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 40px; height: 40px;
+    background: none; border: none; cursor: pointer;
+    padding: 4px; border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .hamburger:hover { background: var(--green-muted); }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--green-dark); border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-overlay {
+    display: none; position: fixed; inset: 0; z-index: 997;
+    background: rgba(0,0,0,0.45); backdrop-filter: blur(2px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-overlay.show { display: block; }
+
+  .mob-cta-li { display: none; }
+  .desk-cta { display: inline-block; }
+
+  /* ══════════════════════════════════════
+     FOOTER — REDESIGNED
+  ══════════════════════════════════════ */
+  footer {
+    background: var(--green-dark);
+    padding: 3.5rem 3rem 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    color: rgba(255,255,255,0.75);
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem; font-weight: 800;
+    color: white; letter-spacing: 2px; margin-bottom: 1rem;
+  }
+  .footer-logo span { color: var(--green-accent); }
+  footer p { font-size: 0.85rem; line-height: 1.8; margin-bottom: 1.2rem; }
+  .footer-socials { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
+  .footer-socials a {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    transition: all 0.2s;
+  }
+  .footer-socials a:hover { background: var(--green); border-color: var(--green); color: white; }
+
+  .footer-col h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem; font-weight: 700; color: white;
+    margin-bottom: 1rem; letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .footer-col a {
+    color: rgba(255,255,255,0.6); text-decoration: none;
+    font-size: 0.85rem; display: block; margin-bottom: 0.5rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--green-accent); }
+  .footer-location {
+    font-size: 0.82rem; color: rgba(255,255,255,0.4);
+    margin-top: 0.8rem;
   }
 
-  /* ─── RESPONSIVE ─── */
+  .footer-bottom {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 1.2rem 0;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.5rem;
+    font-size: 0.78rem; color: rgba(255,255,255,0.35);
+    margin-top: 1rem;
+  }
+
+  /* ══════════════════════════════════════
+     MOBILE — MAX 768px
+  ══════════════════════════════════════ */
   @media (max-width: 768px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-right { height: 360px; }
-    .hero-left { padding: 3rem 1.5rem; }
-    .hero-title { font-size: 2.5rem; }
+
+    /* NAV */
+    .hamburger { display: flex; }
+    .desk-cta { display: none; }
+    .mob-cta-li { display: block; padding: 0.5rem 1rem 1rem; }
+    .mob-full-cta {
+      display: block; text-align: center;
+      padding: 0.75rem; border-radius: 8px;
+      background: var(--green); color: white;
+      font-weight: 600; font-size: 0.9rem;
+    }
+
+    .nav-links {
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: white; border-bottom: 2px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      flex-direction: column; gap: 0;
+      padding: 0.5rem 0;
+      z-index: 999;
+      /* hide by sliding up off-screen instead of overflow:hidden */
+      transform: translateY(-110%);
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .nav-links.open {
+      transform: translateY(0);
+      pointer-events: all;
+    }
+    .nav-links li a {
+      padding: 0.85rem 1.5rem; font-size: 0.95rem;
+      border-bottom: 1px solid var(--off-white);
+      display: block;
+    }
+    .nav-links li:last-of-type a { border-bottom: none; }
+
+    /* Mobile dropdown accordion */
+    .dropdown:hover .dropdown-menu { display: none; } /* disable hover on mobile */
+    .dropdown-menu {
+      position: static !important; box-shadow: none !important; border: none !important;
+      border-radius: 0; background: var(--off-white);
+      display: block !important;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0;
+    }
+    .dropdown-menu.mob-open { max-height: 300px; }
+    .dropdown-menu a {
+      padding: 0.7rem 2rem; font-size: 0.88rem;
+      color: var(--gray); border-bottom: 1px solid var(--border);
+      display: block;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dd-arrow { display: inline-block; transition: transform 0.3s; }
+    .dropdown-toggle.open .dd-arrow { transform: rotate(180deg); }
+
+    /* HERO - hide CPU animation on mobile only */
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 2.5rem 1.2rem 2rem; }
+    .hero-title { font-size: 2.2rem; }
+    .hero-subtitle { font-size: 0.95rem; }
+    .hero-desc { font-size: 0.88rem; }
+
+    /* STATS */
     .home-stats { grid-template-columns: repeat(2, 1fr); }
-    .services-grid { grid-template-columns: 1fr; margin: 1rem; }
-    .why-grid { grid-template-columns: 1fr; }
-    .about-layout { grid-template-columns: 1fr; }
-    footer { grid-template-columns: 1fr; }
-    .clients-grid { grid-template-columns: repeat(2, 1fr); }
-    .project-features { grid-template-columns: 1fr; }
-    nav .nav-links { display: none; }
-    .snap-grid { grid-template-columns: 1fr; }
-    .expertise-section { grid-template-columns: 1fr; gap: 2rem; }
-    .highlights-grid { grid-template-columns: repeat(2, 1fr); }
-    .cta-title { font-size: 1.8rem; }
+    .stat-card { padding: 1.2rem 0.8rem; }
+    .stat-num { font-size: 1.8rem; }
+
+    /* SNAP GRID */
+    .snap-grid { grid-template-columns: 1fr; padding: 0 1rem; }
+    .home-section { padding: 0 1rem 2rem; }
+
+    /* SECTION HEADERS */
+    .section-header { padding: 2.5rem 1rem 1.5rem; }
+    .section-title { font-size: 1.6rem; }
+
+    /* EXPERTISE */
+    .expertise-section {
+      grid-template-columns: 1fr; gap: 2rem;
+      padding: 2rem 1rem;
+    }
+
+    /* INDUSTRIES */
+    .industries-banner { flex-direction: column; align-items: flex-start; padding: 1.2rem; }
     .ind-list { gap: 0.5rem; }
+    .ind-pill { font-size: 0.78rem; padding: 0.3rem 0.7rem; }
+
+    /* HIGHLIGHTS */
+    .highlights-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; padding: 0; }
+    .hl-card { padding: 1.2rem; }
+    .hl-big { font-size: 2rem; }
+
+    /* CTA */
+    .cta-banner { padding: 3rem 1.2rem; }
+    .cta-title { font-size: 1.6rem; }
+    .cta-sub { font-size: 0.9rem; }
+    .cta-btns { flex-direction: column; align-items: stretch; }
+    .cta-btn-primary, .cta-btn-secondary { text-align: center; padding: 0.85rem 1rem; }
+
+    /* SERVICES */
+    .services-grid { grid-template-columns: 1fr; margin: 0.8rem; }
+    .service-section { padding: 1.5rem; }
+    .clients-grid { grid-template-columns: repeat(2, 1fr); padding: 1rem; gap: 0.6rem; }
+
+    /* WHY */
+    .why-grid { grid-template-columns: 1fr; padding: 1rem; gap: 0.8rem; }
+
+    /* PROJECTS */
+    .projects-tabs { padding: 0 1rem; overflow-x: auto; white-space: nowrap; }
+    .tab-btn { padding: 0.7rem 1rem; font-size: 0.82rem; }
+    .project-content { padding: 1rem; }
+    .project-features { grid-template-columns: 1fr; }
+
+    /* ABOUT */
+    .about-layout { grid-template-columns: 1fr; }
+    .about-left, .about-right { padding: 1.5rem 1.2rem; }
+    .about-quote { font-size: 1.3rem; }
+
+    /* CONTACT */
+    .contact-hero { grid-template-columns: 1fr; padding: 2rem 1.2rem; gap: 1.5rem; }
+    .contact-title { font-size: 1.6rem; }
+    .contact-info-cards { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .ci-card { padding: 0.7rem 0.8rem; gap: 0.6rem; }
+    .ci-val { font-size: 0.78rem; }
+    .contact-form-wrap { grid-template-columns: 1fr; padding: 1rem; }
+    .contact-form-box { padding: 1.5rem 1.2rem; }
+    .cf-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+    .cf-submit { width: 100%; justify-content: center; }
+    .contact-side { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+
+    /* TICKER */
+    .ticker-track span { font-size: 0.78rem; }
+
+    /* MARQUEE */
+    .m-client { padding: 0.8rem 1.2rem; font-size: 0.82rem; }
+
+    /* SCROLL TOP */
+    #scroll-top { bottom: 1.2rem; right: 1.2rem; width: 42px; height: 42px; }
+
+    /* FOOTER */
+    footer {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 2rem 1.2rem 0;
+    }
+    .footer-brand { padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-col {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-col h4 { margin-bottom: 0.8rem; }
+    .footer-bottom {
+      flex-direction: column; text-align: center;
+      gap: 0.3rem; padding: 1rem 0;
+    }
+  }
+
+  /* 480px and below — hide CPU animation, single-col layouts */
+  @media (max-width: 480px) {
+    .hero-right { display: none; }
+    .hero-title { font-size: 1.9rem; }
+    .home-stats { grid-template-columns: repeat(2, 1fr); }
+    .highlights-grid { grid-template-columns: 1fr; }
+    .contact-info-cards { grid-template-columns: 1fr; }
+    .contact-side { grid-template-columns: 1fr; }
+    .ci-card { padding: 0.8rem; }
   }
 </style>
 </head>
@@ -1085,23 +1316,33 @@
 <!-- NAV -->
 <nav role="navigation" aria-label="Main Navigation">
   <a href="#" class="logo" onclick="showPage('home')" aria-label="DNEXT Home">DN<span>EXT</span></a>
-  <ul class="nav-links" role="menubar">
-    <li role="none"><a href="#" role="menuitem" class="active" onclick="showPage('home',this)">Home</a></li>
-    <li role="none"><a href="#" role="menuitem" onclick="showPage('services',this)">Services</a></li>
-    <li role="none"><a href="#" role="menuitem" onclick="showPage('why',this)">Why DNEXT</a></li>
-    <li class="dropdown" role="none">
-      <a href="#" role="menuitem" aria-haspopup="true" onclick="return false">Projects ▾</a>
+  <ul class="nav-links" id="nav-links" role="menubar">
+    <li role="none"><a href="#" role="menuitem" class="active" onclick="showPage('home',this);closeMobileMenu()">Home</a></li>
+    <li role="none"><a href="#" role="menuitem" onclick="showPage('services',this);closeMobileMenu()">Services</a></li>
+    <li role="none"><a href="#" role="menuitem" onclick="showPage('why',this);closeMobileMenu()">Why DNEXT</a></li>
+    <li class="dropdown mob-accordion" role="none">
+      <a href="#" role="menuitem" aria-haspopup="true" class="dropdown-toggle" onclick="toggleMobDropdown(event,this)">Projects <span class="dd-arrow">▾</span></a>
       <div class="dropdown-menu" role="menu">
-        <a href="#" role="menuitem" onclick="showProjectPage('spm')">Special Purpose Machines</a>
-        <a href="#" role="menuitem" onclick="showProjectPage('biw')">BIW Checking Gauges</a>
-        <a href="#" role="menuitem" onclick="showProjectPage('plastic')">Plastic Parts Gauges</a>
+        <a href="#" role="menuitem" onclick="showProjectPage('spm');closeMobileMenu()">Special Purpose Machines</a>
+        <a href="#" role="menuitem" onclick="showProjectPage('biw');closeMobileMenu()">BIW Checking Gauges</a>
+        <a href="#" role="menuitem" onclick="showProjectPage('plastic');closeMobileMenu()">Plastic Parts Gauges</a>
       </div>
     </li>
-    <li role="none"><a href="#" role="menuitem" onclick="showPage('about',this)">About Us</a></li>
-    <li role="none"><a href="#" role="menuitem" onclick="showPage('contact',this)">Contact</a></li>
+    <li role="none"><a href="#" role="menuitem" onclick="showPage('about',this);closeMobileMenu()">About Us</a></li>
+    <li role="none"><a href="#" role="menuitem" onclick="showPage('contact',this);closeMobileMenu()">Contact</a></li>
+    <li class="mob-cta-li" role="none">
+      <a href="#" onclick="showPage('contact');closeMobileMenu()" class="nav-cta mob-full-cta">Contact Us</a>
+    </li>
   </ul>
-  <a href="#" onclick="showPage('contact')" class="nav-cta" aria-label="Contact DNEXT">Contact Us</a>
+  <!-- Desktop CTA -->
+  <a href="#" onclick="showPage('contact')" class="nav-cta desk-cta" aria-label="Contact DNEXT">Contact Us</a>
+  <!-- Hamburger -->
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+<!-- Mobile overlay -->
+<div class="nav-overlay" id="nav-overlay" onclick="closeMobileMenu()"></div>
 
 <!-- ══════════════════════════════════════ HOME ══════════════════════════════════════ -->
 <main id="main-content">
@@ -1352,7 +1593,7 @@
       <p class="cta-sub">Send your requirements and get a response within 24 hours.</p>
       <div class="cta-btns">
         <a href="https://wa.me/918778145620" target="_blank" class="cta-btn-primary">💬 WhatsApp Us</a>
-        <a href="mailto:karthick@dnext.in" class="cta-btn-secondary">✉️ Send an Email</a>
+        <a href="/cdn-cgi/l/email-protection#91faf0e3e5f9f8f2fad1f5fff4e9e5bff8ff" class="cta-btn-secondary">✉️ Send an Email</a>
       </div>
     </div>
     <div class="cta-deco">
@@ -1586,7 +1827,7 @@
         </div>
         <div class="contact-row">
           <span class="contact-label">Email</span>
-          <span class="contact-val"><a href="mailto:karthick@dnext.in">karthick@dnext.in</a></span>
+          <span class="contact-val"><a href="/cdn-cgi/l/email-protection#96fdf7e4e2fefff5fdd6f2f8f3eee2b8fff8"><span class="__cf_email__" data-cfemail="aac1cbd8dec2c3c9c1eacec4cfd2de84c3c4">[email&#160;protected]</span></a></span>
         </div>
         <div class="contact-row">
           <span class="contact-label">Phone</span>
@@ -1629,13 +1870,13 @@
           <div class="ci-val">+91 87781 45620</div>
         </div>
       </a>
-      <a href="mailto:karthick@dnext.in" class="ci-card ci-email">
+      <a href="/cdn-cgi/l/email-protection#63080211170b0a000823070d061b174d0a0d" class="ci-card ci-email">
         <div class="ci-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
         </div>
         <div class="ci-text">
           <div class="ci-label">Email</div>
-          <div class="ci-val">karthick@dnext.in</div>
+          <div class="ci-val"><span class="__cf_email__" data-cfemail="b0dbd1c2c4d8d9d3dbf0d4ded5c8c49ed9de">[email&#160;protected]</span></div>
         </div>
       </a>
       <a href="tel:+918778145620" class="ci-card ci-phone">
@@ -1745,21 +1986,31 @@
 
       <div class="cs-map">
         <div class="cs-map-label">📌 Tamil Nadu, India</div>
-        <div class="cs-map-sub">karthick@dnext.in · +91 87781 45620</div>
+        <div class="cs-map-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6803091a1c00010b03280c060d101c460106">[email&#160;protected]</a> · +91 87781 45620</div>
       </div>
     </div>
   </div>
 
 </section>
-</main>
 
 <!-- FOOTER -->
 <footer role="contentinfo" aria-label="DNEXT Footer">
-  <div>
-    <h4>DNEXT</h4>
+  <div class="footer-brand">
+    <div class="footer-logo">DN<span>EXT</span></div>
     <p>Tamil Nadu-based full-time engineering design service delivering high-precision, production-ready solutions with strong innovation and practical machining expertise.</p>
+    <div class="footer-socials">
+      <a href="https://wa.me/918778145620" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.135.561 4.14 1.541 5.874L.057 23.882a.5.5 0 0 0 .612.612l6.008-1.484A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 0 1-4.992-1.364l-.358-.213-3.712.917.933-3.612-.234-.372A9.808 9.808 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/karthick-r-design" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="mailto:karthick@dnext.in" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+      </a>
+    </div>
   </div>
-  <div>
+  <div class="footer-col">
     <h4>Pages</h4>
     <a href="#" onclick="showPage('home')">Home</a>
     <a href="#" onclick="showPage('services')">Services</a>
@@ -1768,195 +2019,191 @@
     <a href="#" onclick="showPage('about')">About Us</a>
     <a href="#" onclick="showPage('contact')">Contact</a>
   </div>
-  <div>
+  <div class="footer-col">
     <h4>Contact</h4>
     <a href="mailto:karthick@dnext.in">karthick@dnext.in</a>
-    <a href="tel:8778145620">+91 87781 45620</a>
-    <a href="https://wa.me/918778145620" target="_blank">WhatsApp</a>
-    <a href="https://www.linkedin.com/in/karthick-r-design" target="_blank">LinkedIn</a>
+    <a href="tel:+918778145620">+91 87781 45620</a>
+    <a href="https://wa.me/918778145620" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a>
+    <a href="https://www.linkedin.com/in/karthick-r-design" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+    <div class="footer-location">📍 Tamil Nadu, India</div>
   </div>
   <div class="footer-bottom">
-    © 2025 DNEXT · Fixture Design Engineer · Tamil Nadu, India
+    <span>© 2025 DNEXT · Fixture Design Engineer · Tamil Nadu, India</span>
+    <span>Designed with precision 🟢</span>
   </div>
 </footer>
 
+</main>
+
 <script>
-  // ─── SEND TO WHATSAPP ───
-  function sendToWhatsApp() {
-    const name    = document.getElementById('cf-name').value.trim();
-    const phone   = document.getElementById('cf-phone').value.trim();
-    const company = document.getElementById('cf-company').value.trim();
-    const service = document.getElementById('cf-service').value;
-    const msg     = document.getElementById('cf-msg').value.trim();
+// DNEXT Website - All functions global scope
 
-    // Clear previous errors
-    ['name','phone','service','msg'].forEach(f => {
-      document.getElementById('err-' + f).textContent = '';
-      document.getElementById('cf-' + f).classList.remove('error');
-    });
+var BACKEND_URL = 'https://your-render-url.onrender.com/send';
 
-    // Validate
-    let valid = true;
-    if (!name) {
-      document.getElementById('err-name').textContent = 'Please enter your name.';
-      document.getElementById('cf-name').classList.add('error');
-      valid = false;
-    }
-    if (!phone || !/^[6-9]\d{9}$/.test(phone.replace(/\s/g,''))) {
-      document.getElementById('err-phone').textContent = 'Enter a valid 10-digit Indian mobile number.';
-      document.getElementById('cf-phone').classList.add('error');
-      valid = false;
-    }
-    if (!service) {
-      document.getElementById('err-service').textContent = 'Please select a service.';
-      document.getElementById('cf-service').classList.add('error');
-      valid = false;
-    }
-    if (!msg) {
-      document.getElementById('err-msg').textContent = 'Please describe your project.';
-      document.getElementById('cf-msg').classList.add('error');
-      valid = false;
-    }
-    if (!valid) return;
-
-    // Build WhatsApp message
-    const waNumber = '918778145620';
-    const text = [
-      '👋 *New Enquiry from DNEXT Website*',
-      '',
-      '👤 *Name:* ' + name,
-      '📞 *Phone:* ' + phone,
-      company ? '🏢 *Company:* ' + company : '',
-      '🔧 *Service Required:* ' + service,
-      '',
-      '📋 *Project Details:*',
-      msg,
-      '',
-      '_(Sent from dnext.in contact form)_'
-    ].filter(Boolean).join('\n');
-
-    const url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(text);
-    window.open(url, '_blank');
-
-    // Show toast
-    const toast = document.getElementById('cf-toast');
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 5000);
+function toggleMobileMenu() {
+  var n = document.getElementById('nav-links');
+  var h = document.getElementById('hamburger');
+  var o = document.getElementById('nav-overlay');
+  if (n.classList.contains('open')) {
+    n.classList.remove('open'); h.classList.remove('open'); o.classList.remove('show');
+  } else {
+    n.classList.add('open'); h.classList.add('open'); o.classList.add('show');
   }
+}
 
-  // ─── PAGE NAVIGATION ───
-  function showPage(id, linkEl) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-' + id).classList.add('active');
-    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-    if (linkEl) linkEl.classList.add('active');
-    // scroll the container back to top
-    const container = document.getElementById('main-content');
-    if (container) container.scrollTop = 0;
-    // also reset nav state
-    const nav = document.querySelector('nav');
-    if (nav) { nav.classList.remove('nav-hidden'); nav.classList.remove('nav-scrolled'); }
-    if (id === 'home') { setTimeout(animateCounters, 200); setTimeout(animateBars, 400); }
-  }
+function closeMobileMenu() {
+  var n = document.getElementById('nav-links');
+  var h = document.getElementById('hamburger');
+  var o = document.getElementById('nav-overlay');
+  if (!n) return;
+  n.classList.remove('open'); h.classList.remove('open'); o.classList.remove('show');
+  document.querySelectorAll('.dropdown-menu.mob-open').forEach(function(m){ m.classList.remove('mob-open'); });
+  document.querySelectorAll('.dropdown-toggle.open').forEach(function(t){ t.classList.remove('open'); });
+}
 
-  // ─── COUNTERS ───
-  function animateCounters() {
-    document.querySelectorAll('.counter').forEach(el => {
-      const target = +el.dataset.target;
-      let current = 0;
-      const step = target / 40;
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) { el.textContent = target + '+'; clearInterval(timer); }
-        else { el.textContent = Math.floor(current) + '+'; }
-      }, 30);
-    });
-  }
+function toggleMobDropdown(e, el) {
+  if (window.innerWidth > 768) return;
+  e.preventDefault(); e.stopPropagation();
+  var menu = el.nextElementSibling;
+  var isOpen = menu.classList.contains('mob-open');
+  document.querySelectorAll('.dropdown-menu.mob-open').forEach(function(m){ m.classList.remove('mob-open'); });
+  document.querySelectorAll('.dropdown-toggle.open').forEach(function(t){ t.classList.remove('open'); });
+  if (!isOpen) { menu.classList.add('mob-open'); el.classList.add('open'); }
+}
 
-  // ─── EXPERTISE BARS ───
-  function animateBars() {
-    document.querySelectorAll('.exp-fill').forEach(el => {
-      el.style.width = el.dataset.w + '%';
-    });
-  }
+function showPage(id, linkEl) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  var pg = document.getElementById('page-' + id);
+  if (pg) pg.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(function(a){ a.classList.remove('active'); });
+  if (linkEl) linkEl.classList.add('active');
+  var c = document.getElementById('main-content');
+  if (c) c.scrollTop = 0;
+  var nav = document.querySelector('nav');
+  if (nav) { nav.classList.remove('nav-hidden'); nav.classList.remove('nav-scrolled'); }
+  closeMobileMenu();
+  if (id === 'home') { setTimeout(animateCounters, 200); setTimeout(animateBars, 400); }
+}
 
-  function showProjectPage(tab) {
-    showPage('projects');
-    switchTab(tab, document.querySelector(`.tab-btn:nth-child(${tab==='spm'?1:tab==='biw'?2:3})`));
-  }
+function showProjectPage(tab) {
+  showPage('projects');
+  var idx = tab === 'spm' ? 1 : tab === 'biw' ? 2 : 3;
+  var btn = document.querySelector('.tab-btn:nth-child(' + idx + ')');
+  switchTab(tab, btn);
+}
 
-  // ─── TAB SWITCHING ───
-  function switchTab(id, btn) {
-    document.querySelectorAll('.project-content').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + id).classList.add('active');
-    if (btn) btn.classList.add('active');
-  }
+function switchTab(id, btn) {
+  document.querySelectorAll('.project-content').forEach(function(c){ c.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  var el = document.getElementById('tab-' + id);
+  if (el) el.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
 
-  // ─── PARTICLES ───
-  const particleContainer = document.getElementById('particles');
-  function createParticle() {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.style.left = (20 + Math.random() * 60) + '%';
-    p.style.top = (20 + Math.random() * 60) + '%';
-    p.style.animationDuration = (2 + Math.random() * 3) + 's';
-    p.style.animationDelay = (Math.random() * 2) + 's';
-    particleContainer.appendChild(p);
-    setTimeout(() => p.remove(), 5000);
-  }
-  setInterval(createParticle, 400);
+function animateCounters() {
+  document.querySelectorAll('.counter').forEach(function(el) {
+    var target = parseInt(el.dataset.target, 10), current = 0, step = target / 40;
+    var timer = setInterval(function() {
+      current += step;
+      if (current >= target) { el.textContent = target + '+'; clearInterval(timer); }
+      else { el.textContent = Math.floor(current) + '+'; }
+    }, 30);
+  });
+}
 
-  // ─── INIT ───
-  animateCounters();
-  setTimeout(animateBars, 600);
+function animateBars() {
+  document.querySelectorAll('.exp-fill').forEach(function(el) {
+    el.style.width = el.dataset.w + '%';
+  });
+}
 
-  // ─── HIDE NAV ON SCROLL DOWN / SHOW ON SCROLL UP + SCROLL-TO-TOP BUTTON ───
-  window.addEventListener('DOMContentLoaded', function() {
-    const nav = document.querySelector('nav');
-    const scrollBtn = document.getElementById('scroll-top');
-    const container = document.getElementById('main-content');
-    let lastY = 0;
+function showToast(msg, type) {
+  var t = document.getElementById('cf-toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.style.background  = type === 'error' ? '#fef2f2' : '';
+  t.style.borderColor = type === 'error' ? '#ef4444' : '';
+  t.style.color       = type === 'error' ? '#b91c1c' : '';
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); t.removeAttribute('style'); }, 6000);
+}
 
-    container.addEventListener('scroll', function() {
-      const currentY = container.scrollTop;
+async function sendToWhatsApp() {
+  var nameEl = document.getElementById('cf-name');
+  var phoneEl = document.getElementById('cf-phone');
+  var companyEl = document.getElementById('cf-company');
+  var serviceEl = document.getElementById('cf-service');
+  var msgEl = document.getElementById('cf-msg');
+  var btn = document.querySelector('.cf-submit');
+  var name = nameEl.value.trim(), phone = phoneEl.value.trim();
+  var company = companyEl.value.trim(), service = serviceEl.value, message = msgEl.value.trim();
 
-      // Scroll-to-top button visibility
-      if (currentY > 300) {
-        scrollBtn.classList.add('visible');
-      } else {
-        scrollBtn.classList.remove('visible');
-      }
-
-      // Nav shadow when scrolled
-      if (currentY > 10) {
-        nav.classList.add('nav-scrolled');
-      } else {
-        nav.classList.remove('nav-scrolled');
-        nav.classList.remove('nav-hidden');
-      }
-
-      // Hide nav scrolling down, reveal scrolling up
-      if (currentY > lastY && currentY > 80) {
-        nav.classList.add('nav-hidden');
-      } else if (currentY < lastY) {
-        nav.classList.remove('nav-hidden');
-      }
-
-      lastY = currentY;
-    }, { passive: true });
-
-    // Scroll to top on button click
-    scrollBtn.addEventListener('click', function() {
-      container.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+  ['name','phone','service','msg'].forEach(function(f){
+    document.getElementById('err-'+f).textContent = '';
+    document.getElementById('cf-'+f).classList.remove('error');
   });
 
+  var valid = true;
+  if (!name) { document.getElementById('err-name').textContent='Please enter your name.'; nameEl.classList.add('error'); valid=false; }
+  if (!phone||!/^[6-9]\d{9}$/.test(phone.replace(/\s/g,''))) { document.getElementById('err-phone').textContent='Enter a valid 10-digit Indian mobile number.'; phoneEl.classList.add('error'); valid=false; }
+  if (!service) { document.getElementById('err-service').textContent='Please select a service.'; serviceEl.classList.add('error'); valid=false; }
+  if (!message) { document.getElementById('err-msg').textContent='Please describe your project.'; msgEl.classList.add('error'); valid=false; }
+  if (!valid) return;
+
+  btn.disabled = true; btn.textContent = 'Sending...';
+
+  if (BACKEND_URL.includes('your-render-url')) {
+    var lines = ['New Enquiry - DNEXT Website','','Name: '+name,'Phone: '+phone, company?'Company: '+company:'','Service: '+service,'','Project Details:',message,'','(Sent from dnext.in)'].filter(function(l){return l!==null;}).join('\n');
+    window.open('https://wa.me/918778145620?text='+encodeURIComponent(lines),'_blank');
+    showToast('WhatsApp opened! Press Send to complete your enquiry.','success');
+    btn.disabled=false; btn.textContent='Send via WhatsApp'; return;
+  }
+
+  try {
+    var res = await fetch(BACKEND_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,company:company,service:service,message:message})});
+    var data = await res.json();
+    if (data.success) { nameEl.value=''; phoneEl.value=''; companyEl.value=''; serviceEl.value=''; msgEl.value=''; showToast('Message sent! We will reply on WhatsApp shortly.','success'); }
+    else { showToast('Failed: '+(data.error||'Please try WhatsApp directly.'),'error'); }
+  } catch(e) { showToast('Server error. Please contact us on WhatsApp directly.','error'); }
+  btn.disabled=false; btn.textContent='Send via WhatsApp';
+}
+
+var _particles = document.getElementById('particles');
+function createParticle() {
+  if (!_particles) return;
+  var p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = (20+Math.random()*60)+'%';
+  p.style.top = (20+Math.random()*60)+'%';
+  p.style.animationDuration = (2+Math.random()*3)+'s';
+  p.style.animationDelay = (Math.random()*2)+'s';
+  _particles.appendChild(p);
+  setTimeout(function(){ p.remove(); }, 5000);
+}
+setInterval(createParticle, 400);
+
+document.addEventListener('DOMContentLoaded', function() {
+  var nav = document.querySelector('nav');
+  var scrollBtn = document.getElementById('scroll-top');
+  var container = document.getElementById('main-content');
+  if (!container) return;
+  var lastY = 0;
+  container.addEventListener('scroll', function() {
+    var y = container.scrollTop;
+    if (scrollBtn) { y > 300 ? scrollBtn.classList.add('visible') : scrollBtn.classList.remove('visible'); }
+    if (y > 10) { nav.classList.add('nav-scrolled'); } else { nav.classList.remove('nav-scrolled'); nav.classList.remove('nav-hidden'); }
+    if (y > lastY && y > 80) { nav.classList.add('nav-hidden'); } else if (y < lastY) { nav.classList.remove('nav-hidden'); }
+    lastY = y;
+  }, { passive: true });
+  if (scrollBtn) { scrollBtn.addEventListener('click', function(){ container.scrollTo({top:0,behavior:'smooth'}); }); }
+});
+
+animateCounters();
+setTimeout(animateBars, 600);
 </script>
 
-<!-- SCROLL TO TOP BUTTON -->
-<button id="scroll-top" aria-label="Scroll back to top">
-  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+<button id="scroll-top" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
 </button>
 
 </body>
